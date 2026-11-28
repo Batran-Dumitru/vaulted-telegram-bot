@@ -1,0 +1,16 @@
+{
+  "name": "vaulted-telegram-bot",
+  "version": "1.0.0",
+  "description": "Telegram crypto price bot whose token is fetched from a 1Claw vault at startup",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/bot.js",
+    "test": "node --test test/*.test.js",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.js"
+  },
+  "dependencies": {
+    "@1claw/sdk": "^0.63.6"
+  }
+}
