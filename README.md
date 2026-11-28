@@ -21,18 +21,27 @@ The only secret on the machine is the 1Claw agent key. Revoke it in the dashboar
 Needs Node 22.9 or newer.
 
 1. **Create the bot.** In Telegram, talk to [@BotFather](https://t.me/BotFather), send `/newbot` and copy the token it gives you.
-2. **Store the token in 1Claw.** Run `npx @1claw/cli login`, then:
+2. **Store the token in 1Claw.** Run `npx @1claw/cli login` and `npx @1claw/cli vault list`, and note your vault ID. Then:
    ```bash
-   npx @1claw/cli secret set telegram/bot-token
+   read -rsp "Telegram token: " T; echo
+   printf %s "$T" | npx @1claw/cli secret set telegram/bot-token --vault <vault-id> --stdin; unset T
    ```
-   Paste the token when it asks. Don't put it on the command line, where it lands in your shell history.
-   You can also add it in the dashboard at https://1claw.co.
-3. **Create an agent** in the dashboard (or `npx @1claw/cli agent create`) and copy its `ocv_` key.
-4. **Give the agent read access** to `telegram/*` only (Dashboard → Vault → Policies, or `npx @1claw/cli policy create`).
+   This keeps the token out of your shell history. You can also add it in the dashboard at https://1claw.co, with the path `telegram/bot-token`.
+3. **Create an agent** and copy its `ocv_` key (it is shown once):
+   ```bash
+   npx @1claw/cli agent create telegram-bot --vault-ids <vault-id> --token-ttl 300
+   ```
+4. **Give the agent read access to `telegram/*` only:**
+   ```bash
+   npx @1claw/cli policy create --vault <vault-id> --principal-type agent \
+     --principal-id <agent-id> --path 'telegram/*' --permissions read
+   ```
+   Or use Dashboard → Vault → Policies.
 5. **Run it:**
    ```bash
    npm install
-   cp .env.example .env   # paste the ocv_ key into ONECLAW_AGENT_API_KEY
+   cp .env.example .env   # paste the ocv_ key into ONECLAW_AGENT_API_KEY and the vault ID into ONECLAW_VAULT_ID
+   npm run smoke          # optional live check
    npm start
    ```
    It prints `Token loaded from 1Claw. Running as @your_bot`. Send it `/price btc`.
