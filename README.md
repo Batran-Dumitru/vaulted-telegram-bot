@@ -2,6 +2,8 @@
 
 A Telegram bot that checks crypto prices with `/price <coin>`. **The bot token is not in the code, the repo or a `.env` file.** The bot reads it from a [1Claw](https://1claw.co) vault when it starts.
 
+![demo](docs/demo.gif)
+
 ![Bot answering /price btc](docs/screenshot.png)
 
 ## How 1Claw is used
