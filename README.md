@@ -6,6 +6,11 @@ A Telegram bot that checks crypto prices with `/price <coin>`. **The bot token i
 
 ![Bot answering /price btc](docs/screenshot.png)
 
+## Why I built this
+
+I wanted a Telegram bot whose token is never in the code, the repo or a `.env` file, so it reads the token from a 1Claw vault once at startup.
+The lesson was in the setup, not the bot: `1claw agent create` quietly binds the new agent to the `default` vault too and adds a policy there. I now create the agent with `--vault-ids` and check that its only policy is the read on `telegram/*`.
+
 ## How 1Claw is used
 
 | Feature | File | Endpoint |
